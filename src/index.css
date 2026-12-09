@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink text-white font-manrope antialiased;
+  overscroll-behavior-y: none;
+}
+
+::selection {
+  background: #a3ff12;
+  color: #050505;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #292929;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3d3d3d;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn-neon {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-lime-neon px-7 py-3.5 font-grotesk text-sm font-bold uppercase tracking-widest text-ink transition-all duration-300 hover:shadow-neon hover:brightness-110 active:scale-95 disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line px-7 py-3.5 font-grotesk text-sm font-bold uppercase tracking-widest text-white transition-all duration-300 hover:border-lime-neon hover:text-lime-neon active:scale-95 disabled:pointer-events-none disabled:opacity-50;
+  }
+  .heading-xl {
+    @apply font-grotesk font-bold leading-[1.02] tracking-tight;
+  }
+  .eyebrow {
+    @apply font-grotesk text-xs font-medium uppercase tracking-[0.3em] text-lime-neon;
+  }
+  .glass-panel {
+    @apply rounded-2xl border border-line bg-ink-2/90 backdrop-blur-md;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .admin-input {
+    @apply mt-1.5 w-full rounded-xl border border-line bg-ink px-4 py-3 text-sm text-white focus:border-lime-neon focus:outline-none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
